@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #edf1ea;
+  --surface: #ffffff;
+  --surface2: #e2ead9;
+  --text: #10241b;
+  --dim: #5b6f62;
+  --border: #cfdcc9;
+  --accent: #14663f;
+  --pine: #0b2e24;
+  --chili: #c73e14;
+  --brass: #9a7b14;
+  --radius: 14px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Settings theme: data-theme on <html> overrides the system preference.
+   "system" (or no attribute) follows prefers-color-scheme. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #081a13;
+  --surface: #10281e;
+  --surface2: #173528;
+  --text: #f0edda;
+  --dim: #a3b8a6;
+  --border: #24483a;
+  --accent: #46c07d;
+  --pine: #0b2e24;
+  --chili: #ff7a4d;
+  --brass: #d9b84a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #081a13;
+    --surface: #10281e;
+    --surface2: #173528;
+    --text: #f0edda;
+    --dim: #a3b8a6;
+    --border: #24483a;
+    --accent: #46c07d;
+    --pine: #0b2e24;
+    --chili: #ff7a4d;
+    --brass: #d9b84a;
+  }
+}
+
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--bg);
+  transition: background-color .35s ease, color .35s ease;
+}
+
+/* Smooth light/dark switching */
+@media (prefers-reduced-motion: no-preference) {
+  section, nav, input, select, textarea {
+    transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes kenburns { from { transform: scale(1) translateY(0); } to { transform: scale(1.12) translateY(-2%); } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(70,192,125,.55); } 50% { box-shadow: 0 0 0 10px rgba(70,192,125,0); } }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.anim-in { animation: fadeUp .45s ease both; }
+.anim-in > * { animation: fadeUp .5s ease both; }
+.anim-in > *:nth-child(2) { animation-delay: .06s; }
+.anim-in > *:nth-child(3) { animation-delay: .12s; }
+.anim-in > *:nth-child(4) { animation-delay: .18s; }
+.anim-in > *:nth-child(5) { animation-delay: .24s; }
+.hero-img { animation: kenburns 14s ease-in-out infinite alternate; }
+.pop { animation: pop .35s ease both; }
+.timer-live { animation: pulseGlow 1s ease-in-out infinite; }
+.floaty { animation: floaty 3.2s ease-in-out infinite; }
+.thumb { transition: transform .45s ease; }
+button:hover .thumb, .zoomwrap:hover .thumb { transform: scale(1.08); }
+button { transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+button:active { transform: scale(.97); }
+.bar-fill { transition: width .8s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.geo {
+  background-color: var(--pine);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201,162,39,.14) 0 2px, transparent 2px 18px),
+    repeating-linear-gradient(-45deg, rgba(201,162,39,.14) 0 2px, transparent 2px 18px);
+  color: #f5f0dc;
+}
+
+/* Premium Done button + transitions (2026-12-07) */
+@keyframes tabEnter { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+.tab-enter { animation: tabEnter .35s cubic-bezier(.22,1,.36,1) both; }
+@keyframes fadeUpItem { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fade-up-item { animation: fadeUpItem .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes shineSweep { from { transform: translateX(-130%) skewX(-18deg); } to { transform: translateX(240%) skewX(-18deg); } }
+@keyframes checkCircle { from { stroke-dashoffset: 166; } to { stroke-dashoffset: 0; } }
+@keyframes checkMark { from { stroke-dashoffset: 48; } to { stroke-dashoffset: 0; } }
+@keyframes burst { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.3); } }
+@keyframes glowPulse { 0%,100% { box-shadow: 0 6px 22px rgba(20,102,63,.45); } 50% { box-shadow: 0 6px 34px rgba(70,192,125,.75); } }
+@keyframes celebrate { 0% { transform: scale(.92); opacity: 0; } 60% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+.celebrate { animation: celebrate .45s cubic-bezier(.22,1,.36,1) both; }
+
+.done-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #0b2e24 0%, #14663f 55%, #1d8a52 100%);
+  color: #f5f0dc; border: 1px solid rgba(217,184,74,.65);
+  box-shadow: 0 6px 20px rgba(11,46,36,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: transform .18s ease, box-shadow .25s ease, background .3s ease;
+}
+.done-btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 45%; z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: translateX(-130%) skewX(-18deg); pointer-events: none;
+}
+.done-btn:hover::after, .done-btn:focus-visible::after { animation: shineSweep .7s ease; }
+.done-btn:active { transform: scale(.96); }
+.done-btn.is-done {
+  background: linear-gradient(135deg, #14663f, #46c07d);
+  color: #ffffff; animation: glowPulse 1.6s ease-in-out 2;
+}
+.done-btn.is-missed {
+  background: var(--surface2); color: var(--dim); border-color: var(--border);
+  box-shadow: none;
+}
+.check-svg circle { stroke-dasharray: 166; animation: checkCircle .5s ease both; }
+.check-svg path { stroke-dasharray: 48; animation: checkMark .35s .25s ease both; }
+.burst-particle {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 9999px;
+  background: #d9b84a; pointer-events: none; z-index: 2;
+  animation: burst .65s cubic-bezier(.22,1,.36,1) both;
+}
+.shine-btn { position: relative; overflow: hidden; isolation: isolate; }
+.shine-btn::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%; z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: translateX(-130%) skewX(-18deg); pointer-events: none;
+  animation: shineSweep 2.4s ease-in-out infinite;
+}
+.meal-card { transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .2s ease, background-color .2s ease; }
+.meal-card:active { transform: scale(.985); }
+.meal-card.is-picked { transform: scale(1.012); box-shadow: 0 10px 26px rgba(11,46,36,.18); }
+.expand-wrap { display: grid; transition: grid-template-rows .4s cubic-bezier(.22,1,.36,1), opacity .3s ease; }
+.nav-pill { transition: background-color .3s ease, color .3s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+.set-row { transition: background-color .35s ease, border-color .35s ease, transform .25s ease; }
+
+/* Real filmed form clips (2026-12-07): looping muted <video> per exercise,
+   photo poster frame, plays only while on screen. */
+video { background-color: #000; }

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.space-build/
+.space-build-cvm/
+*.apk
+.DS_Store
