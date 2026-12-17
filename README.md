@@ -15,6 +15,17 @@ A Muslim-focused fitness web app, built Pakistan-first for Muslims globally.
 ## Tech
 React + TypeScript client, TypeScript server actions, Drizzle SQL migrations.
 
+## Development
+The package scripts in `package.json` are:
+
+- `bun run typecheck` — type-checks both the client and the server
+- `bun run build` — builds the server actions and the client bundle
+- `bun run build:server` / `bun run build:client` — build either side on its own
+
+Note: this snapshot depends on an internal runtime package that is not
+published, so it is shared for reading and portfolio purposes rather than as a
+standalone installable project.
+
 ## Notes
 - Exercise clips and photos are binary assets and are listed in `ASSETS.md`; they are not part of this initial source snapshot.
 - This is a portfolio snapshot of the app source. Personal data, accounts and credentials are not included.
