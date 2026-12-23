@@ -15,6 +15,12 @@ A Muslim-focused fitness web app, built Pakistan-first for Muslims globally.
 ## Tech
 React + TypeScript client, TypeScript server actions, Drizzle SQL migrations.
 
+## Project structure
+- `client/` — React + TypeScript front end (`client/src/App.tsx` is the main app, with workout/food data and exercise media references alongside it)
+- `server/` — TypeScript server actions and the database schema (`server/src/`)
+- `drizzle/` — SQL migrations, applied in filename order
+- `ASSETS.md` — binary exercise clips and photos that are not part of this source snapshot
+
 ## Development
 The package scripts in `package.json` are:
 
