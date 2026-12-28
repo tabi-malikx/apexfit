@@ -7,3 +7,4 @@ dist/
 .space-build-cvm/
 *.apk
 .DS_Store
+.bun-cache/
