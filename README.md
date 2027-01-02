@@ -22,6 +22,7 @@ React + TypeScript client, TypeScript server actions, Drizzle SQL migrations.
 - `ASSETS.md` — binary exercise clips and photos that are not part of this source snapshot
 
 ## Development
+Use Bun 1.3.10, the version pinned in `package.json` (`packageManager`).
 The package scripts in `package.json` are:
 
 - `bun run typecheck` — type-checks both the client and the server
